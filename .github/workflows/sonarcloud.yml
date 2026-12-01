@@ -69,8 +69,11 @@ jobs:
           -DSATURATOR_ENABLE_COVERAGE=ON
           -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 
+      # A bare --parallel lets make start unlimited jobs. On a cold ccache, JUCE's
+      # modules compiled with --coverage -O0 -g for three targets run the runner
+      # out of memory, so match the 4 vCPUs.
       - name: Build
-        run: cmake --build build --parallel
+        run: cmake --build build --parallel 4
 
       - name: Test
         run: ctest --test-dir build --output-on-failure
